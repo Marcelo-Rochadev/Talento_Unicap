@@ -1,724 +1,266 @@
-# 🎓 TalentoUNICAP
+# 🎓 Talentos UNICAP
 
-Plataforma de empregabilidade desenvolvida para a **Universidade Católica de Pernambuco (UNICAP)**, com o objetivo de conectar estudantes e empresas em um único ambiente digital.
+> Plataforma web de empregabilidade acadêmica que conecta estudantes da **Universidade Católica de Pernambuco (UNICAP)** a empresas, em um único ambiente digital.
 
-O **TalentoUNICAP** permite que alunos criem e gerenciem seus currículos profissionais, apresentem suas experiências, habilidades, projetos e certificações, além de visualizarem oportunidades e receberem mensagens de empresas.
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-Para as empresas, a plataforma oferece recursos para criação de perfil, busca de talentos, publicação de vagas e comunicação direta com estudantes.
+O **Talentos UNICAP** é um projeto acadêmico desenvolvido pela iniciativa **Combogó**, no âmbito da UNICAP. Ele também serve de base para a Especificação de Requisitos de Software (ERS) da disciplina de **Engenharia de Software**, sob orientação do professor **Rafael Roque**.
+
+---
+
+## 📌 Sobre o projeto
+
+Estudantes universitários costumam ter dificuldade para reunir experiências acadêmicas, projetos e certificações em um currículo padronizado e acessível ao mercado. Já as empresas que recrutam estagiários e profissionais em início de carreira enfrentam canais dispersos e têm dificuldade para encontrar perfis compatíveis por curso, período, habilidades e disponibilidade.
+
+O Talentos UNICAP funciona como uma **ponte digital** entre a formação acadêmica e o mercado de trabalho:
+
+- **Alunos** criam, gerenciam, importam e exportam seus currículos, acompanham vagas e recebem mensagens de empresas.
+- **Empresas** estruturam seu perfil institucional, publicam vagas, buscam talentos compatíveis e entram em contato direto com os estudantes.
+- **Visitantes** acessam a página inicial e os currículos públicos que os alunos autorizaram.
 
 ---
 
 ## ✨ Funcionalidades
 
-### 👨‍🎓 Para alunos
+| Módulo | O que faz |
+|---|---|
+| **Autenticação e Contas** | Cadastro e login de alunos (e-mail) e empresas (e-mail ou CNPJ), confirmação de e-mail, recuperação/redefinição de senha e controle de sessão. |
+| **Currículo do Aluno** | Perfil profissional, formação, experiências, habilidades, projetos, certificações, upload de comprovantes e controle de disponibilidade/visibilidade. |
+| **Importação do LinkedIn** | Leitura local do ZIP oficial do LinkedIn, conversão dos CSVs, sanitização, deduplicação e revisão seletiva antes de gravar. |
+| **Visualização e Exportação** | Pré-visualização do currículo, página pública compartilhável, exportação em **PDF** e **DOCX** no navegador e peça visual para redes sociais. |
+| **Perfil e Busca de Talentos** | Perfil empresarial com foto, busca filtrada de alunos, identificação de candidatos compatíveis e análise de currículos. |
+| **Gestão de Vagas** | Publicação exclusiva por empresas, vínculo de requisitos e habilidades, listagem, edição, encerramento e consulta pelos alunos. |
+| **Mensagens** | Envio de mensagens de empresas para estudantes, caixa de saída empresarial e caixa de entrada no painel do aluno. |
 
-* Cadastro e autenticação por e-mail.
-* Confirmação de e-mail.
-* Reenvio de confirmação de cadastro.
-* Recuperação e redefinição de senha.
-* Criação e edição de perfil profissional.
-* Cadastro de formação acadêmica.
-* Cadastro de experiências profissionais.
-* Cadastro de habilidades.
-* Cadastro de projetos.
-* Cadastro de certificações.
-* Upload de comprovantes.
-* Controle de disponibilidade para estágio.
-* Controle de visibilidade do perfil.
-* Visualização do currículo.
-* Exportação do currículo em **PDF**.
-* Exportação do currículo em **DOCX**.
-* Importação do currículo a partir do **LinkedIn** (arquivo oficial de dados, com revisão antes de salvar).
-* Perfil público.
-* Visualização de vagas.
-* Recebimento de mensagens de empresas.
-* Visualização das mensagens recebidas.
-
-### 🏢 Para empresas
-
-* Cadastro de empresa.
-* Autenticação por e-mail.
-* Autenticação por **CNPJ**.
-* Perfil empresarial.
-* Upload de foto de perfil.
-* Busca de alunos e talentos.
-* Visualização de currículos.
-* Publicação de vagas.
-* Cadastro de requisitos e habilidades para vagas.
-* Listagem das próprias vagas.
-* Gerenciamento de vagas.
-* Encerramento de vagas.
-* Busca de candidatos compatíveis.
-* Envio de mensagens para alunos.
-* Caixa de saída para acompanhamento das mensagens enviadas.
+Além disso, o cadastro de endereço usa a **API de Localidades do IBGE** para sugerir cidades e estados.
 
 ---
 
-# 🛠️ Tecnologias utilizadas
+## 🧱 Arquitetura e tecnologias
 
-| Camada             | Tecnologia               |
-| ------------------ | ------------------------ |
-| Front-end          | HTML5, CSS3 e JavaScript |
-| Autenticação       | Supabase Auth            |
-| Banco de dados     | Supabase PostgreSQL      |
-| Controle de acesso | Row Level Security (RLS) |
-| Armazenamento      | Supabase Storage         |
-| Backend serverless | Supabase Edge Functions  |
-| Exportação PDF     | jsPDF + html2canvas      |
-| Exportação DOCX    | docx + FileSaver         |
-| Importação LinkedIn| JSZip (leitura do ZIP)   |
-| API externa        | IBGE                     |
-| Deploy             | Vercel                   |
+O front-end é **estático** (HTML5, CSS3 e JavaScript modular, sem etapa de build), publicado na **Vercel**, e consome diretamente os serviços do **Supabase** como backend (BaaS). Essa arquitetura substituiu a implementação anterior em API REST com Spring Boot.
 
-### Arquitetura atual
-
-A arquitetura atual do projeto utiliza o **Supabase como plataforma de backend**, sendo responsável pelos principais serviços de:
-
-* Autenticação;
-* Banco de dados PostgreSQL;
-* Controle de acesso com RLS;
-* Armazenamento de arquivos;
-* Edge Functions.
-
-O front-end é uma aplicação web estática desenvolvida com **HTML, CSS e JavaScript**, consumindo diretamente os serviços do Supabase.
-
-> **Importante:** versões anteriores do projeto utilizaram uma API REST em Spring Boot. Porém, a implementação atual deste repositório utiliza Supabase como backend principal.
-
----
-
-# 🔗 Importação de dados do LinkedIn
-
-O LinkedIn **não possui API pública** para ler experiências, formação e habilidades de um perfil, e fazer
-*scraping* viola os termos de uso. Por isso a importação usa o arquivo oficial **"Obter uma cópia dos seus dados"**
-(ZIP com CSVs), que o próprio aluno baixa em
-[linkedin.com/mypreferences/d/download-my-data](https://www.linkedin.com/mypreferences/d/download-my-data).
-
-O arquivo é lido **inteiramente no navegador** (nada é enviado ao LinkedIn nem a terceiros). O aluno revisa o que
-será importado e só o que estiver marcado é gravado, pelos mesmos recursos de `aluno-service.js` usados nas telas manuais.
-
-| Arquivo do LinkedIn | Vai para |
-| ------------------- | -------- |
-| `Profile.csv` | Sobre mim (resumo, ou título profissional se não houver resumo), endereço, cidade/estado, GitHub e portfólio (campo *Websites*) |
-| `PhoneNumbers.csv` | Telefone (prefere celular brasileiro) |
-| `Positions.csv` | Experiências (sem data de término = trabalho atual) |
-| `Education.csv` | Formação; curso e período do cabeçalho (período **estimado** pela data de início) |
-| `Skills.csv` / `Languages.csv` | Habilidades (Técnica, Soft Skill ou Ferramenta) e Idiomas (com nível) |
-| `Projects.csv` | Projetos (com término = Concluído) |
-| `Certifications.csv` | Certificações (certificação sem data de emissão não é importada, pois o campo é obrigatório) |
-
-Regras: campos já preenchidos **não** são sobrescritos por padrão; itens já cadastrados são ignorados
-(deduplicação); textos são limpos de HTML e limitados aos tamanhos definidos em `RegraNgocios`; URLs só são aceitas com
-`http(s)`. O arquivo do LinkedIn não traz o endereço do perfil, então o link vem de um campo opcional no modal.
-
-Arquivos: `js/services/linkedin-import-service.js` (leitura, conversão, plano e gravação, sem dependência de DOM),
-`js/pages/linkedin-import.js` (modal) e a biblioteca JSZip (CDN com SRI) em `dashboard.html`.
-
----
-
-# 🔐 Autenticação
-
-A autenticação da aplicação é realizada através do **Supabase Auth**.
-
-## Alunos
-
-Os alunos realizam login utilizando:
-
-* E-mail;
-* Senha.
-
-O cadastro utiliza confirmação de e-mail quando essa opção está habilitada no projeto Supabase.
-
-## Empresas
-
-As empresas podem realizar login utilizando:
-
-* E-mail + senha;
-* CNPJ + senha.
-
-No login utilizando CNPJ, o front-end chama a Edge Function:
-
-```text
-login-empresa-cnpj
+```
+Usuário → Front-end estático (Vercel) → Supabase
+                                         ├─ Auth
+                                         ├─ PostgreSQL + Row Level Security (RLS)
+                                         ├─ Storage (fotos e comprovantes)
+                                         └─ Edge Functions (login por CNPJ)
 ```
 
-Essa função realiza a validação necessária e retorna uma sessão válida do Supabase.
+| Camada | Tecnologia |
+|---|---|
+| Front-end | HTML5, CSS3 e JavaScript |
+| Autenticação / Banco / Acesso | Supabase Auth, PostgreSQL e RLS |
+| Armazenamento / Serverless | Supabase Storage e Edge Functions (`login-empresa-cnpj`) |
+| Exportação de currículo | PDF (jsPDF + html2canvas) e DOCX (docx + FileSaver) |
+| Importação LinkedIn / API externa | JSZip (leitura local com SRI) e API de Localidades do IBGE |
+| Deploy | Vercel (`vercel.json`) |
 
-Dessa forma, o e-mail interno da empresa não precisa ser exposto ao navegador durante o login por CNPJ.
+### Organização do código JavaScript
 
----
+O código é separado por responsabilidade:
 
-# 📧 Confirmação de e-mail
-
-Quando a confirmação de e-mail está habilitada no Supabase, o fluxo funciona da seguinte maneira:
-
-```text
-Cadastro
-   ↓
-Supabase Auth
-   ↓
-E-mail de confirmação
-   ↓
-confirmacao-email.html
-   ↓
-Conta confirmada
-   ↓
-Login
 ```
-
-O projeto possui páginas específicas para os fluxos de autenticação:
-
-```text
-confirmacao-email.html
-recuperar-senha.html
-redefinir-senha.html
-```
-
-As URLs de redirecionamento são construídas utilizando:
-
-```javascript
-window.location.origin
-```
-
-Isso permite que o mesmo código funcione em ambiente local, Vercel ou domínio próprio, desde que as URLs estejam configuradas corretamente no Supabase.
-
----
-
-# 🗄️ Banco de dados
-
-O projeto utiliza **PostgreSQL através do Supabase**.
-
-Entre as principais entidades utilizadas pela aplicação estão:
-
-* `usuarios`
-* `perfis_aluno`
-* `perfis_empresa`
-* `experiencias`
-* `habilidades`
-* `formacoes`
-* `projetos`
-* `certificacoes`
-* `comprovantes`
-* `vagas`
-* `vaga_habilidades`
-* `mensagens`
-
-O projeto também possui migrations SQL versionadas em:
-
-```text
-supabase/migrations/
-```
-
-Essas migrations permitem versionar alterações estruturais e regras importantes do banco de dados.
-
----
-
-# 🔒 Segurança
-
-A aplicação utiliza os mecanismos de segurança fornecidos pelo Supabase.
-
-Entre eles:
-
-* **Supabase Auth** para autenticação;
-* **Row Level Security (RLS)** para controle de acesso aos dados;
-* Sessões autenticadas;
-* Políticas de acesso no PostgreSQL;
-* Edge Functions para operações que não devem ser executadas diretamente pelo navegador.
-
-## Chaves e credenciais
-
-O front-end utiliza somente a chave pública do Supabase.
-
-**Nunca devem ser colocadas no código do front-end:**
-
-```text
-service_role
-```
-
-ou qualquer outra chave secreta/administrativa.
-
-Credenciais administrativas utilizadas por Edge Functions devem permanecer nos **Secrets do Supabase**.
-
----
-
-# 📦 Supabase Storage
-
-O Supabase Storage é utilizado para armazenamento de arquivos relacionados aos usuários.
-
-Entre os arquivos utilizados pela plataforma estão:
-
-* Fotos de perfil;
-* Comprovantes enviados pelos alunos.
-
-O acesso aos arquivos deve respeitar as políticas configuradas no Supabase.
-
----
-
-# ⚡ Edge Functions
-
-O projeto utiliza Edge Functions do Supabase para operações que precisam ser executadas no ambiente server-side.
-
-Atualmente existe a função:
-
-```text
-supabase/functions/login-empresa-cnpj/
-```
-
-## `login-empresa-cnpj`
-
-Responsável pelo fluxo de autenticação de empresas utilizando CNPJ.
-
-Fluxo:
-
-```text
-Empresa
-   ↓
-CNPJ + senha
-   ↓
-Front-end
-   ↓
-Edge Function
-   ↓
-Validação da empresa
-   ↓
-Sessão Supabase
-   ↓
-Front-end autenticado
-```
-
-As credenciais administrativas necessárias para essa operação devem permanecer nos **Secrets do Supabase**.
-
----
-
-# 📁 Estrutura do projeto
-
-```text
-Talentos_Unicap/
-│
-├── index.html
-├── login.html
-├── register.html
-├── cadastro-empresa.html
-│
-├── dashboard.html
-├── preview.html
-├── public.html
-├── curriculo-empresa.html
-│
-├── busca-talentos.html
-├── cadastro-vaga.html
-├── lista-vagas.html
-│
-├── caixa-entrada-aluno.html
-├── caixa-saida-empresa.html
-│
-├── confirmacao-email.html
-├── recuperar-senha.html
-├── redefinir-senha.html
-│
-├── exportacao-instagram.html
-│
-├── css/
-│   └── style.css
-│
-├── js/
-│   │
-│   ├── config/
-│   │   ├── config.js
-│   │   └── supabase-client.js
-│   │
-│   ├── security/
-│   │   ├── auth.js
-│   │   └── http.js
-│   │
-│   ├── services/
-│   │   ├── aluno-service.js
-│   │   ├── empresa-service.js
-│   │   ├── mensagem-service.js
-│   │   └── export-service.js
-│   │
-│   ├── pages/
-│   │   ├── dashboard.js
-│   │   ├── busca-talentos.js
-│   │   ├── cadastro-empresa.js
-│   │   ├── cadastro-vaga.js
-│   │   ├── lista-vagas.js
-│   │   ├── caixa-entrada-aluno.js
-│   │   ├── caixa-saida-empresa.js
-│   │   ├── mensagens-painel-aluno.js
-│   │   ├── curriculo-empresa.js
-│   │   ├── public-profile.js
-│   │   └── exportacao-instagram.js
-│   │
-│   └── utils/
-│       ├── mascaras.js
-│       ├── cursos.js
-│       ├── cidades.js
-│       └── mobile-nav.js
-│
-├── supabase/
-│   │
-│   ├── functions/
-│   │   └── login-empresa-cnpj/
-│   │       ├── index.ts
-│   │       └── deno.json
-│   │
-│   └── migrations/
-│       ├── 001_experiencias_habilidades.sql
-│       ├── 002_perfis_aluno_curso_periodo_endereco.sql
-│       └── 003_vagas_somente_empresas_criam.sql
-│
-├── apps-script/
-│   └── Code.gs
-│
-├── img/
-│
-├── vercel.json
-└── README.md
+js/
+├── config/     # config.js, supabaseclient.js
+├── security/   # auth.js, http.js
+├── services/   # aluno-service.js, empresa-service.js, mensagem-service.js,
+│               # export-service.js, linkedin-import-service.js
+├── pages/      # scripts de cada página
+└── utils/      # mascaras.js, cursos.js, cidades.js, mobile-nav.js
 ```
 
 ---
 
-# 🧩 Organização do JavaScript
+## 🖥️ Páginas da aplicação
 
-O JavaScript do projeto é dividido por responsabilidade.
+A interface é composta por **17 páginas HTML**, estilizadas por `css/style.css`, com layout responsivo e navegação mobile.
 
-## `config/`
-
-Responsável pelas configurações gerais da aplicação.
-
-Exemplos:
-
-* URL do Supabase;
-* Chave pública do Supabase;
-* Estados brasileiros;
-* Cursos;
-* Especializações;
-* Mestrados;
-* Doutorados;
-* Categorias de habilidades.
+| Grupo | Páginas |
+|---|---|
+| **Público e autenticação** | `index.html`, `login.html`, `register.html`, `cadastro-empresa.html`, `confirmacao-email.html`, `recuperar-senha.html`, `redefinir-senha.html` |
+| **Ambiente do aluno** | `dashboard.html`, `preview.html`, `public.html`, `exportacao-instagram.html`, `caixa-entrada-aluno.html` |
+| **Ambiente da empresa** | `busca-talentos.html`, `curriculo-empresa.html`, `cadastro-vaga.html`, `lista-vagas.html`, `caixa-saida-empresa.html` |
 
 ---
 
-## `security/`
+## 🗄️ Banco de dados
 
-Responsável principalmente pela autenticação e gerenciamento de sessão.
+O PostgreSQL do Supabase possui **12 entidades principais**:
 
-O arquivo:
+`usuarios`, `perfis_aluno`, `perfis_empresa`, `experiencias`, `habilidades`, `formacoes`, `projetos`, `certificacoes`, `comprovantes`, `vagas`, `vaga_habilidades` e `mensagens`.
 
-```text
-js/security/auth.js
-```
+As evoluções do banco são versionadas em `supabase/migrations/`:
 
-concentra funcionalidades como:
-
-* Cadastro de alunos;
-* Cadastro de empresas;
-* Login;
-* Login por CNPJ;
-* Logout;
-* Confirmação de e-mail;
-* Reenvio de confirmação;
-* Recuperação de senha;
-* Redefinição de senha;
-* Identificação do tipo de conta;
-* Gerenciamento da sessão.
+- `001_experiencias_habilidades.sql`
+- `002_perfis_aluno_curso_periodo_endereco.sql`
+- `003_vagas_somente_empresas_criam.sql`
 
 ---
 
-## `services/`
+## 🔐 Segurança e privacidade
 
-Contém os serviços responsáveis pelas operações de dados e funcionalidades específicas.
-
-Principais serviços:
-
-```text
-aluno-service.js
-empresa-service.js
-mensagem-service.js
-export-service.js
-```
+- **Row Level Security (RLS)**: cada usuário lê e altera apenas os registros permitidos para a sua conta. Alunos não conseguem criar vagas.
+- **Chaves protegidas**: o front-end usa somente a chave pública do Supabase. A `service_role` e demais segredos ficam nos *Secrets* do Supabase, acessíveis apenas pelas Edge Functions.
+- **Login por CNPJ seguro**: a Edge Function `login-empresa-cnpj` valida as credenciais no servidor e retorna a sessão sem expor o e-mail interno ao navegador.
+- **Importação do LinkedIn 100% local**: o ZIP é processado no navegador, sem envio a servidores externos, com limpeza de HTML, respeito aos tamanhos máximos, aceitação apenas de URLs `http(s)` e **SRI** no carregamento do JSZip via CDN.
+- **LGPD**: o aluno controla explicitamente a visibilidade pública do seu currículo, e os dados são protegidos por políticas RLS.
 
 ---
 
-## `pages/`
+## 🔗 Importação do LinkedIn
 
-Contém a lógica específica de cada página da aplicação.
+Como o LinkedIn não tem API pública e proíbe *scraping*, a importação usa apenas o **ZIP oficial exportado pelo próprio aluno**.
 
-Exemplos:
+Para obter o arquivo, acesse [linkedin.com/mypreferences/d/download-my-data](https://www.linkedin.com/mypreferences/d/download-my-data) e envie o ZIP pelo modal de importação no `dashboard.html`. Antes de gravar, o aluno revisa os itens encontrados e salva somente o que mantiver selecionado.
 
-```text
-dashboard.js
-busca-talentos.js
-cadastro-vaga.js
-lista-vagas.js
-caixa-entrada-aluno.js
-caixa-saida-empresa.js
-```
-
----
-
-## `utils/`
-
-Contém funções auxiliares reutilizáveis.
-
-Exemplos:
-
-* Máscaras de telefone e CNPJ;
-* Lista de cursos;
-* Busca de cidades;
-* Navegação mobile.
+| Arquivo do LinkedIn | Destino no Talentos UNICAP |
+|---|---|
+| `Profile.csv` | Sobre mim, endereço, cidade/estado, GitHub e portfólio |
+| `PhoneNumbers.csv` | Telefone (prioriza celular brasileiro) |
+| `Positions.csv` | Experiências profissionais (sem data de término = trabalho atual) |
+| `Education.csv` | Formação acadêmica, curso e período estimado pela data de início |
+| `Skills.csv` / `Languages.csv` | Habilidades (Técnica, Soft Skill ou Ferramenta) e idiomas com nível |
+| `Projects.csv` | Projetos (com data de término = status Concluído) |
+| `Certifications.csv` | Certificações (**sem data de emissão não são importadas**) |
 
 ---
 
-# 📄 Exportação de currículo
+## 🚀 Como executar localmente
 
-O TalentoUNICAP permite que o aluno exporte seu currículo diretamente pela plataforma.
+### Pré-requisitos
 
-## PDF
+- Navegador atual (Chrome, Firefox, Edge ou Safari)
+- [Node.js](https://nodejs.org/) (para usar o `npx serve`) ou a extensão **Live Server** do VS Code
+- Um projeto no [Supabase](https://supabase.com/)
 
-A geração do PDF utiliza:
+### Passo a passo
 
-* **html2canvas**
-* **jsPDF**
+1. **Clone o repositório**
 
-O currículo é renderizado no navegador e convertido em PDF.
+   ```bash
+   git clone https://github.com/CombogoOrganizacao/Talentos_Unicap.git
+   cd Talentos_Unicap
+   ```
 
-## DOCX
+2. **Configure o Supabase** com a URL e a chave pública (*anon*) do seu projeto nos arquivos `js/config/config.js` e `js/config/supabaseclient.js`.
 
-A geração do documento utiliza:
+   > ⚠️ Nunca coloque a chave `service_role` no código do cliente.
 
-* **docx**
-* **FileSaver**
+3. **Prepare o projeto no Supabase**: Auth, RLS, Storage, migrations (`supabase/migrations/`) e a Edge Function `login-empresa-cnpj`.
 
-O currículo pode incluir:
+4. **Inicie um servidor HTTP local**
 
-* Informações pessoais;
-* Formação acadêmica;
-* Experiência profissional;
-* Habilidades;
-* Projetos;
-* Certificações;
-* Links profissionais.
+   ```bash
+   npx serve .
+   ```
 
----
+   Ou use o **Live Server** do VS Code.
 
-# 🌎 API do IBGE
-
-A aplicação utiliza dados do **IBGE** para auxiliar na seleção de cidades e estados brasileiros.
-
-Essa funcionalidade está relacionada ao arquivo:
-
-```text
-js/utils/cidades.js
-```
+   > ⚠️ Não abra os arquivos diretamente pelo protocolo `file://`, pois o navegador bloqueia módulos e requisições.
 
 ---
 
-# 🚀 Como executar localmente
+## ☁️ Deploy na Vercel
 
-## 1. Clonar o repositório
+O front-end é implantado de forma estática por meio do arquivo `vercel.json`. Após publicar, configure em **Authentication > URL Configuration** no Supabase as URLs de redirecionamento:
 
-```bash
-git clone https://github.com/CombogoOrganizacao/Talentos_Unicap.git
-cd Talentos_Unicap
 ```
-
-## 2. Executar um servidor HTTP local
-
-Como o projeto é composto por HTML, CSS e JavaScript, não existe uma etapa tradicional de build.
-
-Pode ser utilizado, por exemplo:
-
-* Live Server;
-* `npx serve`;
-* outro servidor HTTP estático.
-
-Com `npx`:
-
-```bash
-npx serve .
-```
-
-Também é possível utilizar o Live Server do VS Code.
-
-> Recomenda-se não abrir os arquivos diretamente utilizando `file://`, pois determinados recursos do navegador podem bloquear requisições e módulos utilizados pela aplicação.
-
----
-
-# ☁️ Configuração do Supabase
-
-O projeto utiliza as configurações presentes em:
-
-```text
-js/config/config.js
-```
-
-e inicializa o cliente através de:
-
-```text
-js/config/supabase-client.js
-```
-
-O projeto precisa estar configurado com:
-
-* Supabase Auth;
-* PostgreSQL;
-* RLS;
-* Storage;
-* Migrations;
-* Edge Function `login-empresa-cnpj`.
-
----
-
-# 🌐 Deploy
-
-O projeto possui configuração para deploy na **Vercel** através do arquivo:
-
-```text
-vercel.json
-```
-
-Depois de realizar o deploy, é necessário configurar no Supabase as URLs utilizadas pela aplicação.
-
-Em:
-
-```text
-Authentication
-    ↓
-URL Configuration
-```
-
-configure:
-
-* Site URL;
-* URLs de redirecionamento;
-* URL de confirmação de e-mail;
-* URL de recuperação de senha.
-
-Por exemplo:
-
-```text
 https://SEU-DOMINIO/confirmacao-email.html
 https://SEU-DOMINIO/redefinir-senha.html
 ```
 
-Substitua `SEU-DOMINIO` pelo domínio utilizado pela aplicação.
+As URLs de retorno usam `window.location.origin`, então o mesmo código funciona em ambiente local, na Vercel ou em domínio próprio.
 
 ---
 
-# 🔄 Fluxo geral da aplicação
+## 📋 Requisitos do sistema (resumo da ERS)
 
-```text
-                         ┌─────────────────────┐
-                         │       Usuário       │
-                         └──────────┬──────────┘
-                                    │
-                                    ▼
-                         ┌─────────────────────┐
-                         │     Front-end       │
-                         │ HTML / CSS / JS     │
-                         └──────────┬──────────┘
-                                    │
-              ┌─────────────────────┼─────────────────────┐
-              │                     │                     │
-              ▼                     ▼                     ▼
-     ┌────────────────┐    ┌────────────────┐    ┌────────────────┐
-     │ Supabase Auth  │    │   PostgreSQL   │    │    Storage     │
-     │                │    │                │    │                │
-     │ Login          │    │ Perfis         │    │ Fotos          │
-     │ Cadastro       │    │ Currículos     │    │ Comprovantes   │
-     │ Sessões        │    │ Vagas          │    │                │
-     └────────────────┘    │ Mensagens      │    └────────────────┘
-                           └────────────────┘
-                                    │
-                                    ▼
-                         ┌─────────────────────┐
-                         │   Edge Functions    │
-                         │                     │
-                         │ Login por CNPJ      │
-                         └─────────────────────┘
-```
+A especificação completa (versão 1.1, de 27/11/2026) segue o modelo RUP, com apoio de boas práticas da IEEE Std 830 e da ISO/IEC/IEEE 29148.
 
----
+<details>
+<summary><b>Requisitos funcionais (RF01 a RF11)</b></summary>
 
-# 📌 Estado atual do projeto
+| ID | Requisito | Prioridade |
+|---|---|---|
+| RF01 | Cadastrar e autenticar alunos por e-mail | Essencial |
+| RF02 | Confirmar e-mail e reenviar confirmação de cadastro | Essencial |
+| RF03 | Recuperar e redefinir senha | Essencial |
+| RF04 | Cadastrar contas empresariais | Essencial |
+| RF05 | Autenticar empresas por e-mail ou CNPJ | Essencial |
+| RF06 | Gerenciar sessão, identificação de perfil e logout | Essencial |
+| RF07 | Criar e editar perfil profissional do aluno | Essencial |
+| RF08 | Gerenciar certificações e fazer upload de comprovantes | Importante |
+| RF09 | Controlar disponibilidade para estágio e visibilidade do perfil | Essencial |
+| RF10 | Visualizar currículo formatado e perfil público | Essencial |
+| RF11 | Exportar currículo em PDF, DOCX e formato visual | Importante |
 
-O projeto atualmente possui integração com o **Supabase** nos principais fluxos da aplicação.
+</details>
 
-Entre eles:
+<details>
+<summary><b>Requisitos não funcionais (RNF01 a RNF11)</b></summary>
 
-* Autenticação;
-* Cadastro de usuários;
-* Cadastro de empresas;
-* Login por e-mail;
-* Login empresarial por CNPJ;
-* Perfis de alunos;
-* Perfis de empresas;
-* Currículos;
-* Formação acadêmica;
-* Experiências;
-* Habilidades;
-* Projetos;
-* Certificações;
-* Vagas;
-* Mensagens;
-* Storage;
-* Exportação de currículo.
+| ID | Requisito | Tipo | Prioridade |
+|---|---|---|---|
+| RNF01 | Navegação clara e responsiva | Usabilidade | Importante |
+| RNF02 | Revisão transparente na importação do LinkedIn | Usabilidade | Importante |
+| RNF03 | Controle de acesso em nível de linha (RLS) | Segurança / Confiabilidade | Essencial |
+| RNF04 | Proteção de credenciais administrativas e sigilo no login por CNPJ | Segurança | Essencial |
+| RNF05 | Privacidade, sanitização e integridade na importação | Segurança / Confiabilidade | Essencial |
+| RNF06 | Proteção no Storage e versionamento do banco | Confiabilidade | Essencial |
+| RNF07 | Carregamento inicial das páginas em até 3 s | Desempenho | Importante |
+| RNF08 | Autenticação, salvamento, busca e listagem em até 3 s | Desempenho | Essencial |
+| RNF09 | Exportação de PDF/DOCX em até 5 s | Desempenho | Importante |
+| RNF10 | Organização modular e manutenção do código | Manutenibilidade | Essencial |
+| RNF11 | Portabilidade entre ambientes e navegadores | Portabilidade | Importante |
 
-A arquitetura atual deste repositório está baseada em:
+</details>
 
-```text
-HTML + CSS + JavaScript
-            │
-            ▼
-         Supabase
-       ┌────┼────┐
-       │    │    │
-      Auth  DB  Storage
-             │
-             ▼
-            RLS
-             │
-             ▼
-       Edge Functions
-```
+<details>
+<summary><b>Restrições de design (RD01 a RD04)</b></summary>
+
+| ID | Restrição | Prioridade |
+|---|---|---|
+| RD01 | Front-end estático, sem etapa de build | Essencial |
+| RD02 | Backend centralizado em Supabase | Essencial |
+| RD03 | Execução local via servidor HTTP | Essencial |
+| RD04 | Importação do LinkedIn via pacote oficial | Essencial |
+
+</details>
 
 ---
 
-# 🎯 Objetivo do projeto
+## 👥 Equipe
 
-O TalentoUNICAP tem como objetivo aproximar estudantes e empresas, facilitando a entrada dos alunos no mercado de trabalho e tornando o processo de descoberta de talentos mais eficiente para as empresas.
+**Desenvolvedores do projeto**
 
-A plataforma busca centralizar:
+- Marcelo Rocha
+- Kauã Lucas
 
-* Currículos;
-* Formação acadêmica;
-* Experiências;
-* Habilidades;
-* Projetos;
-* Certificações;
-* Vagas;
-* Comunicação entre alunos e empresas.
+**Equipe de Engenharia de Software (ERS)**
 
-Dessa forma, o sistema funciona como uma ponte entre a **formação acadêmica da UNICAP** e o **mercado de trabalho**.
+- Jonas José
+- Marcelo Rocha
+- Kauã Lucas
+- Kalleu Damasceno
+- Maria Eduarda Gleyce
 
----
-
-# 👨‍💻 Projeto
-
-**TalentoUNICAP**
-
-**Universidade Católica de Pernambuco — UNICAP**
-
-Desenvolvido pela **Combogó** como projeto acadêmico voltado à integração entre estudantes e empresas.
-
-### Desenvolvedores
-
-* **Marcelo Rocha**
-* **Kauã Lucas**
+**Orientação:** Prof. Rafael Roque, disciplina de Engenharia de Software, UNICAP.
 
 ---
 
-# 📄 Licença
+## 📄 Licença
 
-Este projeto está disponível sob a licença **MIT**.
+Este projeto está licenciado sob a **Licença MIT**. As bibliotecas open-source (jsPDF, html2canvas, docx, FileSaver e JSZip) e os serviços externos (Supabase, Vercel e API do IBGE) seguem os termos e licenças de cada provedor.
+
+---
+
+<p align="center">
+  Desenvolvido pela iniciativa <b>Combogó</b> · Universidade Católica de Pernambuco (UNICAP) · 2026
+</p>
